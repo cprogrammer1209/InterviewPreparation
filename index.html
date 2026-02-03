@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Interview Preparation Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .progress-section {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .progress-bars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .progress-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-item h3 {
+            font-size: 0.9rem;
+            color: #495057;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-bar-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+            text-align: right;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .section-header:hover {
+            opacity: 0.9;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .section-progress {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .subsection {
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .subsection h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .checklist {
+            display: grid;
+            gap: 10px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .checklist-item:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .checklist-item.checked {
+            background: #e7f5ff;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1rem;
+            color: #212529;
+        }
+
+        .checklist-item.checked label {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+
+        .section-content {
+            max-height: 5000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .section-content.collapsed {
+            max-height: 0;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s;
+        }
+
+        .toggle-icon.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section-header h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Node.js Interview Preparation Tracker</h1>
+            <p>Track your progress and ace your next interview</p>
+        </header>
+
+        <div class="progress-section">
+            <div class="progress-bars">
+                <div class="progress-item">
+                    <h3>Overall Progress</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="overallProgress">0%</div>
+                    </div>
+                    <div class="progress-text" id="overallText">0 / 0 completed</div>
+                </div>
+                <div class="progress-item">
+                    <h3>JavaScript Topics</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="jsProgress">0%</div>
+                    </div>
+                    <div class="progress-text" id="jsText">0 / 0 completed</div>
+                </div>
+                <div class="progress-item">
+                    <h3>Node.js Topics</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="nodeProgress">0%</div>
+                    </div>
+                    <div class="progress-text" id="nodeText">0 / 0 completed</div>
+                </div>
+                <div class="progress-item">
+                    <h3>Practice Projects</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="projectProgress">0%</div>
+                    </div>
+                    <div class="progress-text" id="projectText">0 / 0 completed</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="controls">
+                <button class="btn btn-primary" onclick="resetProgress()">🔄 Reset All</button>
+                <button class="btn btn-secondary" onclick="toggleAll()">📋 Expand/Collapse All</button>
+                <button class="btn btn-success" onclick="exportProgress()">💾 Export Progress</button>
+            </div>
+
+            <!-- JavaScript Section -->
+            <div class="section" data-category="javascript">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>📘 Core JavaScript Topics</h2>
+                    <div>
+                        <span class="section-progress" id="js-section-progress">0 / 0</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="subsection">
+                        <h3>Fundamentals</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-1" onchange="updateProgress()">
+                                <label for="js-1">Variables (var, let, const) and scoping</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-2" onchange="updateProgress()">
+                                <label for="js-2">Data types and type coercion</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-3" onchange="updateProgress()">
+                                <label for="js-3">Functions (regular, arrow, IIFE)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-4" onchange="updateProgress()">
+                                <label for="js-4">Closures and lexical scope</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-5" onchange="updateProgress()">
+                                <label for="js-5">this keyword and binding (call, apply, bind)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-6" onchange="updateProgress()">
+                                <label for="js-6">Prototypes and prototypal inheritance</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-7" onchange="updateProgress()">
+                                <label for="js-7">Classes and inheritance (ES6+)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>Asynchronous JavaScript</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-8" onchange="updateProgress()">
+                                <label for="js-8">Event loop and call stack</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-9" onchange="updateProgress()">
+                                <label for="js-9">Callbacks and callback hell</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-10" onchange="updateProgress()">
+                                <label for="js-10">Promises (creation, chaining, error handling)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-11" onchange="updateProgress()">
+                                <label for="js-11">async/await</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-12" onchange="updateProgress()">
+                                <label for="js-12">Promise.all, Promise.race, Promise.allSettled</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-13" onchange="updateProgress()">
+                                <label for="js-13">Microtasks vs macrotasks</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>Advanced Concepts</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-14" onchange="updateProgress()">
+                                <label for="js-14">Higher-order functions (map, filter, reduce)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-15" onchange="updateProgress()">
+                                <label for="js-15">Destructuring and spread/rest operators</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-16" onchange="updateProgress()">
+                                <label for="js-16">Template literals</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-17" onchange="updateProgress()">
+                                <label for="js-17">Modules (CommonJS vs ES6 modules)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-18" onchange="updateProgress()">
+                                <label for="js-18">Error handling (try/catch, custom errors)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-19" onchange="updateProgress()">
+                                <label for="js-19">Generators and iterators</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="js-20" onchange="updateProgress()">
+                                <label for="js-20">Symbol and WeakMap/WeakSet</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Node.js Section -->
+            <div class="section" data-category="nodejs">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>🟢 Core Node.js Topics</h2>
+                    <div>
+                        <span class="section-progress" id="node-section-progress">0 / 0</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="subsection">
+                        <h3>Node.js Fundamentals</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-1" onchange="updateProgress()">
+                                <label for="node-1">Event-driven architecture</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-2" onchange="updateProgress()">
+                                <label for="node-2">Non-blocking I/O</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-3" onchange="updateProgress()">
+                                <label for="node-3">Node.js runtime and V8 engine</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-4" onchange="updateProgress()">
+                                <label for="node-4">process object (env, argv, exit)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-5" onchange="updateProgress()">
+                                <label for="node-5">__dirname and __filename</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-6" onchange="updateProgress()">
+                                <label for="node-6">require() vs import</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>Built-in Modules</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-7" onchange="updateProgress()">
+                                <label for="node-7">fs (File System) - sync vs async operations</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-8" onchange="updateProgress()">
+                                <label for="node-8">path - path manipulation</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-9" onchange="updateProgress()">
+                                <label for="node-9">os - operating system information</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-10" onchange="updateProgress()">
+                                <label for="node-10">http/https - creating servers</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-11" onchange="updateProgress()">
+                                <label for="node-11">events - EventEmitter class</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-12" onchange="updateProgress()">
+                                <label for="node-12">stream - readable, writable, duplex, transform</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-13" onchange="updateProgress()">
+                                <label for="node-13">buffer - binary data handling</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-14" onchange="updateProgress()">
+                                <label for="node-14">crypto - hashing and encryption</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-15" onchange="updateProgress()">
+                                <label for="node-15">child_process - spawning processes</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-16" onchange="updateProgress()">
+                                <label for="node-16">cluster - multi-process scaling</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-17" onchange="updateProgress()">
+                                <label for="node-17">util - promisify, inherits</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>Streams</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-18" onchange="updateProgress()">
+                                <label for="node-18">Types of streams</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-19" onchange="updateProgress()">
+                                <label for="node-19">Piping and chaining</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-20" onchange="updateProgress()">
+                                <label for="node-20">Backpressure handling</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-21" onchange="updateProgress()">
+                                <label for="node-21">Custom stream implementation</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>Event Loop & Performance</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-22" onchange="updateProgress()">
+                                <label for="node-22">Event loop phases</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-23" onchange="updateProgress()">
+                                <label for="node-23">setImmediate vs process.nextTick</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-24" onchange="updateProgress()">
+                                <label for="node-24">Worker threads</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-25" onchange="updateProgress()">
+                                <label for="node-25">Memory management and garbage collection</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-26" onchange="updateProgress()">
+                                <label for="node-26">Performance monitoring</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>Error Handling</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-27" onchange="updateProgress()">
+                                <label for="node-27">Synchronous vs asynchronous errors</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-28" onchange="updateProgress()">
+                                <label for="node-28">Uncaught exceptions</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-29" onchange="updateProgress()">
+                                <label for="node-29">Unhandled promise rejections</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="node-30" onchange="updateProgress()">
+                                <label for="node-30">Error-first callbacks</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Projects Section -->
+            <div class="section" data-category="projects">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>💻 Features to Implement for Practice</h2>
+                    <div>
+                        <span class="section-progress" id="project-section-progress">0 / 0</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="subsection">
+                        <h3>1. File Processing System</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-1" onchange="updateProgress()">
+                                <label for="proj-1">Read large files using streams</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-2" onchange="updateProgress()">
+                                <label for="proj-2">Copy files efficiently</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-3" onchange="updateProgress()">
+                                <label for="proj-3">Watch directory for changes</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-4" onchange="updateProgress()">
+                                <label for="proj-4">Parse CSV/JSON files</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-5" onchange="updateProgress()">
+                                <label for="proj-5">Implement file compression/decompression</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>2. CLI Tool</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-6" onchange="updateProgress()">
+                                <label for="proj-6">Accept command-line arguments</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-7" onchange="updateProgress()">
+                                <label for="proj-7">Read from stdin</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-8" onchange="updateProgress()">
+                                <label for="proj-8">Colored console output</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-9" onchange="updateProgress()">
+                                <label for="proj-9">Progress bars for long operations</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-10" onchange="updateProgress()">
+                                <label for="proj-10">Interactive prompts</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>3. Event-Driven System</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-11" onchange="updateProgress()">
+                                <label for="proj-11">Custom EventEmitter implementation</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-12" onchange="updateProgress()">
+                                <label for="proj-12">Pub/Sub pattern</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-13" onchange="updateProgress()">
+                                <label for="proj-13">Real-time notification system</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-14" onchange="updateProgress()">
+                                <label for="proj-14">Task queue with events</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>4. HTTP Server (without Express)</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-15" onchange="updateProgress()">
+                                <label for="proj-15">Basic HTTP server with routing</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-16" onchange="updateProgress()">
+                                <label for="proj-16">Handle different HTTP methods</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-17" onchange="updateProgress()">
+                                <label for="proj-17">Parse query parameters and request body</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-18" onchange="updateProgress()">
+                                <label for="proj-18">File upload handling</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-19" onchange="updateProgress()">
+                                <label for="proj-19">Implement middleware pattern manually</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-20" onchange="updateProgress()">
+                                <label for="proj-20">Rate limiting</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-21" onchange="updateProgress()">
+                                <label for="proj-21">Request logging</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>5. Stream Processing</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-22" onchange="updateProgress()">
+                                <label for="proj-22">Log file parser using streams</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-23" onchange="updateProgress()">
+                                <label for="proj-23">Large file transformer</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-24" onchange="updateProgress()">
+                                <label for="proj-24">Data pipeline (read → transform → write)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-25" onchange="updateProgress()">
+                                <label for="proj-25">CSV to JSON converter using streams</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>6. Worker Implementation</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-26" onchange="updateProgress()">
+                                <label for="proj-26">CPU-intensive task offloading</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-27" onchange="updateProgress()">
+                                <label for="proj-27">Multi-threaded file processor</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-28" onchange="updateProgress()">
+                                <label for="proj-28">Prime number calculator using workers</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-29" onchange="updateProgress()">
+                                <label for="proj-29">Image processing with worker threads</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>7. Module System</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-30" onchange="updateProgress()">
+                                <label for="proj-30">Create reusable npm package structure</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-31" onchange="updateProgress()">
+                                <label for="proj-31">Implement singleton pattern</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-32" onchange="updateProgress()">
+                                <label for="proj-32">Module caching demonstration</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-33" onchange="updateProgress()">
+                                <label for="proj-33">Circular dependency handling</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>8. Authentication System</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-34" onchange="updateProgress()">
+                                <label for="proj-34">Password hashing with crypto</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-35" onchange="updateProgress()">
+                                <label for="proj-35">JWT token generation/verification</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-36" onchange="updateProgress()">
+                                <label for="proj-36">Session management</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-37" onchange="updateProgress()">
+                                <label for="proj-37">API key validation</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>9. Caching Layer</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-38" onchange="updateProgress()">
+                                <label for="proj-38">In-memory cache implementation</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-39" onchange="updateProgress()">
+                                <label for="proj-39">LRU cache</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-40" onchange="updateProgress()">
+                                <label for="proj-40">Cache with TTL (time-to-live)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-41" onchange="updateProgress()">
+                                <label for="proj-41">Memoization utility</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>10. Error Handling System</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-42" onchange="updateProgress()">
+                                <label for="proj-42">Centralized error handler</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-43" onchange="updateProgress()">
+                                <label for="proj-43">Custom error classes</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-44" onchange="updateProgress()">
+                                <label for="proj-44">Retry mechanism for failed operations</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-45" onchange="updateProgress()">
+                                <label for="proj-45">Graceful shutdown implementation</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>11. Real-time Features</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-46" onchange="updateProgress()">
+                                <label for="proj-46">Simple WebSocket server</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-47" onchange="updateProgress()">
+                                <label for="proj-47">Server-Sent Events (SSE)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-48" onchange="updateProgress()">
+                                <label for="proj-48">Long polling implementation</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>12. Process Management</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-49" onchange="updateProgress()">
+                                <label for="proj-49">Execute shell commands</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-50" onchange="updateProgress()">
+                                <label for="proj-50">Monitor child processes</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-51" onchange="updateProgress()">
+                                <label for="proj-51">Implement process clustering</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="proj-52" onchange="updateProgress()">
+                                <label for="proj-52">Graceful restart mechanism</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Questions Section -->
+            <div class="section" data-category="questions">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>❓ Common Interview Questions to Prepare</h2>
+                    <div>
+                        <span class="section-progress" id="question-section-progress">0 / 0</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="subsection">
+                        <h3>Key Questions</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-1" onchange="updateProgress()">
+                                <label for="q-1">Explain the event loop in detail</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-2" onchange="updateProgress()">
+                                <label for="q-2">Difference between process.nextTick and setImmediate</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-3" onchange="updateProgress()">
+                                <label for="q-3">How does Node.js handle concurrency?</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-4" onchange="updateProgress()">
+                                <label for="q-4">What are streams and when would you use them?</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-5" onchange="updateProgress()">
+                                <label for="q-5">Explain callback hell and how to avoid it</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-6" onchange="updateProgress()">
+                                <label for="q-6">How does garbage collection work?</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-7" onchange="updateProgress()">
+                                <label for="q-7">What is the purpose of package.json and package-lock.json?</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-8" onchange="updateProgress()">
+                                <label for="q-8">Explain middleware pattern</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-9" onchange="updateProgress()">
+                                <label for="q-9">How would you scale a Node.js application?</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="q-10" onchange="updateProgress()">
+                                <label for="q-10">Security best practices in Node.js</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>💪 Keep learning and practicing! Your progress is automatically saved in your browser.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Load saved progress from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            updateProgress();
+        });
+
+        function loadProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                const saved = localStorage.getItem(checkbox.id);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                    checkbox.parentElement.classList.add('checked');
+                }
+            });
+        }
+
+        function updateProgress() {
+            // Save individual checkbox state
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                localStorage.setItem(checkbox.id, checkbox.checked);
+                if (checkbox.checked) {
+                    checkbox.parentElement.classList.add('checked');
+                } else {
+                    checkbox.parentElement.classList.remove('checked');
+                }
+            });
+
+            // Calculate JavaScript progress
+            const jsCheckboxes = Array.from(checkboxes).filter(cb => cb.id.startsWith('js-'));
+            const jsChecked = jsCheckboxes.filter(cb => cb.checked).length;
+            const jsTotal = jsCheckboxes.length;
+            updateProgressBar('jsProgress', 'jsText', jsChecked, jsTotal);
+            updateSectionProgress('js-section-progress', jsChecked, jsTotal);
+
+            // Calculate Node.js progress
+            const nodeCheckboxes = Array.from(checkboxes).filter(cb => cb.id.startsWith('node-'));
+            const nodeChecked = nodeCheckboxes.filter(cb => cb.checked).length;
+            const nodeTotal = nodeCheckboxes.length;
+            updateProgressBar('nodeProgress', 'nodeText', nodeChecked, nodeTotal);
+            updateSectionProgress('node-section-progress', nodeChecked, nodeTotal);
+
+            // Calculate Projects progress
+            const projCheckboxes = Array.from(checkboxes).filter(cb => cb.id.startsWith('proj-'));
+            const projChecked = projCheckboxes.filter(cb => cb.checked).length;
+            const projTotal = projCheckboxes.length;
+            updateProgressBar('projectProgress', 'projectText', projChecked, projTotal);
+            updateSectionProgress('project-section-progress', projChecked, projTotal);
+
+            // Calculate Questions progress
+            const qCheckboxes = Array.from(checkboxes).filter(cb => cb.id.startsWith('q-'));
+            const qChecked = qCheckboxes.filter(cb => cb.checked).length;
+            const qTotal = qCheckboxes.length;
+            updateSectionProgress('question-section-progress', qChecked, qTotal);
+
+            // Calculate Overall progress
+            const totalChecked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const totalItems = checkboxes.length;
+            updateProgressBar('overallProgress', 'overallText', totalChecked, totalItems);
+        }
+
+        function updateProgressBar(barId, textId, checked, total) {
+            const percentage = total > 0 ? Math.round((checked / total) * 100) : 0;
+            const bar = document.getElementById(barId);
+            const text = document.getElementById(textId);
+            
+            bar.style.width = percentage + '%';
+            bar.textContent = percentage + '%';
+            text.textContent = `${checked} / ${total} completed`;
+        }
+
+        function updateSectionProgress(elementId, checked, total) {
+            const element = document.getElementById(elementId);
+            element.textContent = `${checked} / ${total}`;
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                localStorage.clear();
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                    checkbox.parentElement.classList.remove('checked');
+                });
+                updateProgress();
+            }
+        }
+
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+            
+            content.classList.toggle('collapsed');
+            icon.classList.toggle('collapsed');
+        }
+
+        let allExpanded = true;
+        function toggleAll() {
+            const sections = document.querySelectorAll('.section-content');
+            const icons = document.querySelectorAll('.toggle-icon');
+            
+            sections.forEach(section => {
+                if (allExpanded) {
+                    section.classList.add('collapsed');
+                } else {
+                    section.classList.remove('collapsed');
+                }
+            });
+
+            icons.forEach(icon => {
+                if (allExpanded) {
+                    icon.classList.add('collapsed');
+                } else {
+                    icon.classList.remove('collapsed');
+                }
+            });
+
+            allExpanded = !allExpanded;
+        }
+
+        function exportProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const progress = {};
+            const completed = [];
+            const pending = [];
+
+            checkboxes.forEach(checkbox => {
+                const label = checkbox.nextElementSibling.textContent;
+                progress[label] = checkbox.checked;
+                
+                if (checkbox.checked) {
+                    completed.push(label);
+                } else {
+                    pending.push(label);
+                }
+            });
+
+            const exportData = {
+                date: new Date().toISOString(),
+                totalItems: checkboxes.length,
+                completed: completed.length,
+                pending: pending.length,
+                percentageComplete: Math.round((completed.length / checkboxes.length) * 100),
+                completedItems: completed,
+                pendingItems: pending
+            };
+
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `nodejs-interview-progress-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+    </script>
+</body>
+</html>
